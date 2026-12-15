@@ -1,0 +1,11 @@
+{
+  "name": "loomy-checkin",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Loomy 每日积分签到（不忙盒子脚本）",
+  "engines": {
+    "node": ">=v22.13"
+  },
+  "dependencies": {}
+}

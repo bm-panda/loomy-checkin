@@ -1,0 +1,49 @@
+[bmscriptsbox]
+
+[bmscriptsbox.info]
+id = "28b62098-563f-41d7-97c4-2afad0f3de3a"
+name = "Loomy自动签到"
+desc = "Loomy 每日自动领取积分脚本工具 | 一键领取当日 5,000 积分，自动判断今日已领取不重复请求，支持参数窗口与定时任务无人值守签到"
+version = "1.2.0"
+icon = "./imgs/Loomy.png"
+
+[bmscriptsbox.runtime]
+language = "node.js"
+language_version = ">=v22.13"
+entry = "main.js"
+terminal = "always"
+
+[bmscriptsbox.schedule]
+enabled = true
+
+[bmscriptsbox.params_form]
+enabled = true
+
+[[bmscriptsbox.params]]
+name = "session"
+label = "登录会话"
+type = "str"
+default = ""
+secret = true
+description = "不用填、保持默认即可；留空时依次读取会话文件、环境变量 LOOMY_SESSION、默认配置文件，最后自动读取本机 Loomy 登录 Cookie（若 Loomy 客户端正在运行会先自动关闭它）"
+
+[[bmscriptsbox.params]]
+name = "session_file"
+label = "会话路径"
+type = "str"
+default = ""
+description = "不用填、保持默认即可；指向保存会话的文件（裸文本或含 session 字段的 JSON）；登录会话参数非空时优先使用参数"
+
+[[bmscriptsbox.params]]
+name = "data_dir"
+label = "数据目录"
+type = "str"
+default = ""
+description = "不用填、保持默认即可；留空自动读取用户目录下的 .loomy；自动读取本机登录 Cookie 时使用"
+
+[[bmscriptsbox.params]]
+name = "dry_run"
+label = "只查询不领取"
+type = "bool"
+default = false
+description = "开启后只读取积分概览，不发送领取请求"
